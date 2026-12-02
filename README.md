@@ -1,16 +1,32 @@
-## Hi there 👋
+# Hi, I'm Joshua Smith
 
-<!--
-**Jsmiyths/Jsmiyths** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+I'm a Business Management student at James Madison University, concentrating in Entrepreneurship & Innovation and minoring in Business Analytics. I expect to graduate in May 2027.
 
-Here are some ideas to get you started:
+I enjoy solving practical problems at the intersection of business, technology, and product development — especially when an idea can become a working system or a tangible product.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+## Selected projects
+
+I'm building this portfolio to document the problems I've worked on, my decisions, the implementation process, and the results.
+
+| Project | Focus | Status |
+| --- | --- | --- |
+| Smart Room Lab | AI-assisted IoT integration, ESP32, MCP, Bluetooth | Working prototype; documentation in preparation |
+| Independent CAD & 3D Printing Service | Customer requirements, Autodesk Fusion, prototyping and production | Operating service; case studies in preparation |
+| Motorized Roller Shade | Mechanical design, electronics and iterative prototyping | Prototype development |
+| Energy Data Analysis | Academic Tableau analysis and visualization | Documentation in preparation |
+
+## Areas of interest
+
+- Business systems and process improvement
+- Applied AI and automation
+- Data analytics and visualization
+- CAD, additive manufacturing and product development
+
+## Tools and learning
+
+**Applied experience:** Autodesk Fusion, FDM 3D printing, Excel, Tableau  
+**Developing skills:** SQL, Python, embedded systems and AI-assisted software development
+
+My project documentation distinguishes my own ideas, decisions, hands-on work and testing from AI-assisted implementation, and describes limitations as well as successes.
+
+[Connect with me on LinkedIn](https://www.linkedin.com/in/joshua-smith-19a767295/)
