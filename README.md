@@ -10,7 +10,7 @@ I'm building this portfolio to document the problems I've worked on, my decision
 
 | Project | Focus | Status |
 | --- | --- | --- |
-| Smart Room Lab | AI-assisted IoT integration, ESP32, MCP, Bluetooth | Working prototype; documentation in preparation |
+| [Smart Room Lab](projects/smart-room-lab.md) | AI-assisted IoT integration, ESP32, MCP, Bluetooth | Working prototype; public case study |
 | Independent CAD & 3D Printing Service | Customer requirements, Autodesk Fusion, prototyping and production | Operating service; case studies in preparation |
 | Motorized Roller Shade | Mechanical design, electronics and iterative prototyping | Prototype development |
 | Energy Data Analysis | Academic Tableau analysis and visualization | Documentation in preparation |
