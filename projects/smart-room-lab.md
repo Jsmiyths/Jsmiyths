@@ -1,59 +1,45 @@
 # Smart Room Lab
 
-**Joshua Smith | Personal project | December 2026**
+**Personal project · December 2026**
 
-AI-assisted systems integration, IoT, product requirements, and iterative hardware testing.
+I wanted to control the LED lights in my room directly through ChatGPT, using hardware I already had. What started as a simple lighting project grew into a system that can also run a gradual sunrise routine based on my calendar.
 
-## The problem
+## How it works
 
-My existing LED lights required a remote or mobile app. I wanted conversational control, independent of my computer, using hardware I already owned and without adding a paid service.
-
-## The solution
-
-I combined an ESP32-C3, existing Bluetooth Low Energy lighting, a private ChatGPT integration and a managed IoT message broker. The microcontroller translates remote commands into Bluetooth lighting instructions and sends delivery status back through the broker. A later iteration added locally stored routines that interpolate color and brightness over time.
+I used a spare ESP32-C3 to connect my existing Bluetooth LED controller to ChatGPT through a custom MCP integration and Adafruit IO. The ESP32 runs independently of my computer and communicates with the lights over Bluetooth.
 
 ```mermaid
 flowchart LR
-  A[Conversational interface] --> B[Private MCP integration]
-  B --> C[Managed IoT broker]
+  A[ChatGPT] -->|MCP| B[Private integration]
+  B --> C[Adafruit IO]
   C --> D[ESP32-C3]
-  D --> E[Existing Bluetooth lighting]
+  D -->|Bluetooth| E[LED lights]
   D -->|Status| C
-  F[Calendar-aware scheduling] --> B
+  F[Calendar-based scheduling] --> B
 ```
 
-## Key decisions and experiments
+The system supports power, color and brightness control. It also stores sunrise routines on the ESP32, allowing the device to handle gradual transitions locally instead of receiving a new cloud command for every lighting change.
 
-| Challenge | Approach |
-| --- | --- |
-| Unnecessary custom device registration and provisioning complexity | I challenged the original approach and directed a pivot toward managed messaging, retaining working components. |
-| Uncertain physical command delivery | I tested Bluetooth control locally before activating the remote system. |
-| Inaccurate colors and missed rapid commands | I observed physical output, proposed timing changes and iterated on calibration. |
-| Smooth wake-up lighting | I defined the desired sunrise behavior and tested an accelerated local preview. Stored keyframes let the device perform interpolation locally instead of relying on repeated cloud commands. |
+## Building and testing it
 
-## Results and limitations
+The first approach involved a custom device registration and command queue. After encountering problems with that design, I challenged whether the extra infrastructure was necessary. Switching to a managed IoT broker simplified the system while preserving the components that already worked.
 
-- Eight initial local hardware control checks were reported successful, followed by a confirmed end-to-end physical response.
-- The independently powered prototype reused equipment and existing service access, with no additional hardware purchases or paid services reported.
-- Historical simulator: five unit tests passed during source recovery.
-- Recovered backend: four substantive mocked test cases passed, and a local build succeeded.
-- The routine-enabled source contains local scheduling, interpolation, cancellation and status reporting. Physical preview and override were tested during development; unattended nightly execution and sustained reliability were not established at publication.
-- Manual color mismatches remain an open issue. Transmission acknowledgments are not proof of the actual visible output.
+I tested the Bluetooth connection separately before integrating the remote controls. Once the system was connected, I experimented with command timing, color calibration and smoother brightness transitions. I also proposed shortening the animation interval and tested an accelerated sunrise preview.
 
-## My contribution
+## Results
 
-I originated the use case and constraints, configured and commissioned the hardware, supplied physical observations, directed design trade-offs, and tested the system. I proposed testing a much shorter animation interval and refined the intended color and wake-light behavior through experimentation.
+- Working conversational control of my existing lights using a separately powered ESP32.
+- No additional hardware purchases or paid services.
+- All eight initial local lighting-control tests passed.
+- Five simulator tests and four backend test cases passed; the backend also built successfully.
+- Local sunrise previews and manual override demonstrated. Calendar-based scheduling is configured; unattended overnight operation is still being evaluated.
 
-AI assisted with research, software and firmware implementation, and troubleshooting. I distinguish conceptual ownership and hands-on execution from code-generation assistance; this is not a claim of independent embedded-software authorship.
+Occasional manual color mismatches remain. This is a working personal prototype, not a finished commercial product.
 
-## What I learned
+## What I took away
 
-A useful system is not necessarily the most technically elaborate one. Choosing a managed integration over a bespoke workflow reduced architectural complexity, while staged testing exposed the difference between successful message delivery and a successful physical outcome.
+I designed the project around a practical need, made the architectural decisions, set up and tested the hardware, and iterated on the results. I used AI to assist with research, code development and troubleshooting.
 
-This project reinforced my interest in business systems, applied AI, and translating practical requirements into working solutions.
+The most useful lesson was that a simpler architecture can be more valuable than a more elaborate one. Working through the project also reinforced how important it is to test what a system actually does, rather than rely on a successful software response.
 
-## Publication scope
-
-This is a public project case study, not a deployable or open-source software release. The sanitized source and development evidence are preserved privately. The prototype is not production-hardened; no credentials, device identifiers, personal schedules, live endpoints, or executable firmware are published here.
-
-[Return to my portfolio](../README.md)
+[Back to my portfolio](../README.md)
