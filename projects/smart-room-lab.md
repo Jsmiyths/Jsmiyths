@@ -24,17 +24,17 @@ The system supports power, color and brightness control. It also stores sunrise 
 
 The first approach involved a custom device registration and command queue. After encountering problems with that design, I challenged whether the extra infrastructure was necessary. Switching to a managed IoT broker simplified the system while preserving the components that already worked.
 
-I tested the Bluetooth connection separately before integrating the remote controls. Once the system was connected, I experimented with command timing, color calibration and smoother brightness transitions. I also proposed shortening the animation interval and tested an accelerated sunrise preview.
+I tested Bluetooth control before connecting it to ChatGPT. Once the system was working, I experimented with how quickly the controller could process commands, adjusted colors based on their actual appearance, and explored how to make lighting transitions smoother.
+
+Instead of sending individual commands from the cloud throughout a sunrise, the system now sends a single routine to the ESP32. I tested accelerated sunrise routines and experimented with shorter intervals between animation frames.
 
 ## Results
 
-- Working conversational control of my existing lights using a separately powered ESP32.
-- No additional hardware purchases or paid services.
-- All eight initial local lighting-control tests passed.
-- Five simulator tests and four backend test cases passed; the backend also built successfully.
-- Local sunrise previews and manual override demonstrated. Calendar-based scheduling is configured; unattended overnight operation is still being evaluated.
+I can control the power, color and brightness of my existing lights through ChatGPT, without leaving my computer running. The project uses hardware and services I already had access to, with no additional purchases or subscription costs.
 
-Occasional manual color mismatches remain. This is a working personal prototype, not a finished commercial product.
+I also configured a nightly automation that uses an explicit wake-up event in my Google Calendar to schedule a ten-minute sunrise. The routine starts 15 minutes before I wake up and reaches full brightness five minutes before that time. Once stored, the ESP32 handles the lighting transitions locally, provided it has power and a valid clock.
+
+Initial Bluetooth control tests, accelerated sunrise previews and manual override worked during testing. The recovered software also passed local simulator and backend tests. I'm still refining occasional color inconsistencies, and the first unattended nightly run has yet to be verified.
 
 ## What I took away
 
