@@ -26,7 +26,7 @@ The first approach involved a custom device registration and command queue. Afte
 
 I tested Bluetooth control before connecting it to ChatGPT. Once the system was working, I experimented with how quickly the controller could process commands, adjusted colors based on their actual appearance, and explored how to make lighting transitions smoother.
 
-Instead of sending individual commands from the cloud throughout a sunrise, the system now sends a single routine to the ESP32. I tested accelerated sunrise routines and experimented with shorter intervals between animation frames.
+Instead of sending individual commands from the cloud throughout a sunrise, the system sends a single routine to the ESP32. I shortened the animation interval to improve the smoothness of the transitions, refined the color calibration, and resolved the manual color mismatch issue.
 
 ## Results
 
@@ -34,7 +34,7 @@ I can control the power, color and brightness of my existing lights through Chat
 
 I also configured a nightly automation that uses an explicit wake-up event in my Google Calendar to schedule a ten-minute sunrise. The routine starts 15 minutes before I wake up and reaches full brightness five minutes before that time. Once stored, the ESP32 handles the lighting transitions locally, provided it has power and a valid clock.
 
-Initial Bluetooth control tests, accelerated sunrise previews and manual override worked during testing. The recovered software also passed local simulator and backend tests. I'm still refining occasional color inconsistencies, and the first unattended nightly run has yet to be verified.
+The system passed the edge cases I tested, including manual override. Automatic calendar-based scheduling is configured, and I confirmed that the lighting routine works in an unattended test. The simulator and backend tests also passed.
 
 ## What I took away
 
