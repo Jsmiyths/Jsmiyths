@@ -1,0 +1,10 @@
+**/secrets.h
+**/.env
+**/.env.*
+!**/.env.example
+**/dist/
+**/node_modules/
+**/*.bin
+**/*.elf
+**/*.map
+**/*.sqlite*

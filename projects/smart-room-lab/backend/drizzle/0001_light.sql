@@ -1,0 +1,9 @@
+CREATE TABLE light (
+  user_id TEXT PRIMARY KEY NOT NULL,
+  power INTEGER NOT NULL CHECK (power IN (0, 1)),
+  red INTEGER NOT NULL CHECK (red BETWEEN 0 AND 255),
+  green INTEGER NOT NULL CHECK (green BETWEEN 0 AND 255),
+  blue INTEGER NOT NULL CHECK (blue BETWEEN 0 AND 255),
+  brightness INTEGER NOT NULL CHECK (brightness BETWEEN 0 AND 100),
+  revision INTEGER NOT NULL CHECK (revision >= 1)
+);

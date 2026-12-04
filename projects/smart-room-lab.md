@@ -2,6 +2,8 @@
 
 **Personal project · December 2026**
 
+[View the firmware, backend source, calibration notes and tests](smart-room-lab/README.md). The source snapshot is sanitized for review; it is not a live deployment.
+
 I wanted to control the LED lights in my room directly through ChatGPT, using hardware I already had. What started as a simple lighting project grew into a system that can also run a gradual sunrise routine based on my calendar.
 
 ## How it works
